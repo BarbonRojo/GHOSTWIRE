@@ -1,0 +1,149 @@
+{
+ "id": "trade-1",
+ "title": "Judgment Call",
+ "track": "Think Tank",
+ "level": 1,
+ "skills": [
+  "tradecraft"
+ ],
+ "brief": "No telemetry this time. The sensor under test is you.",
+ "gap": "Reasoning under pressure",
+ "challenges": [
+  {
+   "type": "choice",
+   "q": "'We saw one hit on this IP, and the feed says it is APT. We are breached.' Only then do you learn 2,000 clean hosts also contacted it. Which error?",
+   "options": [
+    "Base-rate neglect",
+    "Mirror imaging",
+    "Satisficing",
+    "Availability"
+   ],
+   "answer": 0,
+   "why": "One match means little when clean hosts match too. Ask who else has it.",
+   "xp": 15,
+   "hints": [],
+   "id": "1"
+  },
+  {
+   "type": "choice",
+   "q": "'No serious actor would use certutil, it is far too noisy.' Which bias?",
+   "options": [
+    "Mirror imaging",
+    "Anchoring",
+    "Confirmation",
+    "Base-rate neglect"
+   ],
+   "answer": 0,
+   "why": "You assumed the adversary thinks like you.",
+   "xp": 15,
+   "hints": [],
+   "id": "2"
+  },
+  {
+   "type": "choice",
+   "q": "'The alert title said ransomware, so I read every event as ransomware.' Which bias?",
+   "options": [
+    "Anchoring",
+    "Availability",
+    "Mirror imaging",
+    "Satisficing"
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "Under ICD 203, 'likely' means which range?",
+   "options": [
+    "55 to 80%",
+    "45 to 55%",
+    "80 to 95%",
+    "50 to 100%"
+   ],
+   "answer": 0,
+   "why": "Very likely is 80 to 95, roughly even chance is 45 to 55.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "choice",
+   "q": "What is wrong with: 'We assess with high confidence it is likely that GTG-A ran this'?",
+   "options": [
+    "It mixes confidence and likelihood in one sentence",
+    "'Assess' should never be used",
+    "'Likely' is not an approved term",
+    "High confidence always means certainty"
+   ],
+   "answer": 0,
+   "why": "Likelihood is about the event. Confidence is about your evidence. Use two sentences.",
+   "xp": 15,
+   "hints": [],
+   "id": "5"
+  },
+  {
+   "type": "order",
+   "q": "Order the steps of Analysis of Competing Hypotheses.",
+   "items": [
+    "List the hypotheses",
+    "List evidence and arguments",
+    "Mark each item consistent or inconsistent",
+    "Drop evidence that does not discriminate",
+    "Rank hypotheses by fewest inconsistencies",
+    "Report, and name what would change your mind"
+   ],
+   "why": "Work across the rows: evidence that fits every hypothesis tells you nothing.",
+   "xp": 25,
+   "hints": [],
+   "id": "6"
+  },
+  {
+   "type": "choice",
+   "q": "Which statement is an ASSUMPTION?",
+   "options": [
+    "The sensor's clock and hostnames are correct",
+    "LT-207 contacted the domain 41 times",
+    "The timing suggests automation",
+    "The host is very likely compromised"
+   ],
+   "answer": 0,
+   "why": "It is silent, unproven, and everything else stands on it. The others are fact, inference and judgment.",
+   "xp": 15,
+   "hints": [],
+   "id": "7"
+  },
+  {
+   "type": "choice",
+   "q": "Best hunt hypothesis?",
+   "options": [
+    "If svc_backup is abused, we will see its SSH logons from hosts outside the backup server in the last 14 days",
+    "An APT is in our network",
+    "Attackers use SSH, so we should look at SSH",
+    "Our logs contain suspicious activity"
+   ],
+   "answer": 0,
+   "why": "It names behaviour, place, data source and window, and it can fail.",
+   "xp": 15,
+   "hints": [],
+   "id": "8"
+  },
+  {
+   "type": "choice",
+   "q": "Your hunt found nothing. What do you write?",
+   "options": [
+    "No evidence of the behaviour in the data searched. Scope, window and blind spots are listed below.",
+    "The network is clean.",
+    "Hunt unsuccessful.",
+    "The hypothesis is false."
+   ],
+   "answer": 0,
+   "why": "A null result is only as good as the visibility behind it.",
+   "xp": 15,
+   "hints": [],
+   "id": "9"
+  }
+ ]
+}

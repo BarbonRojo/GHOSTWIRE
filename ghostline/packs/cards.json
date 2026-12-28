@@ -1,0 +1,766 @@
+{
+ "cards": [
+  {
+   "id": "kc1",
+   "skill": "frameworks",
+   "q": "Kill Chain phase right after Delivery?",
+   "options": [
+    "Exploitation",
+    "Installation",
+    "Weaponization",
+    "Command and control"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "kc2",
+   "skill": "frameworks",
+   "q": "Which Kill Chain phase can defenders almost never observe directly?",
+   "options": [
+    "Weaponization",
+    "Delivery",
+    "Installation",
+    "Actions on objectives",
+    "It happens on the adversary side. You infer it from the payload."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "kc3",
+   "skill": "frameworks",
+   "q": "A Kill Chain indicator that combines others, such as \"mails X then beacons to Y\"?",
+   "options": [
+    "Behavioral",
+    "Atomic",
+    "Computed",
+    "Derived"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "kc4",
+   "skill": "frameworks",
+   "q": "A file hash is which indicator type?",
+   "options": [
+    "Computed",
+    "Atomic",
+    "Behavioral",
+    "Contextual"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dm1",
+   "skill": "frameworks",
+   "q": "Diamond Model: infrastructure the adversary owns outright?",
+   "options": [
+    "Type 1",
+    "Type 2",
+    "Service provider",
+    "Persona"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dm2",
+   "skill": "frameworks",
+   "q": "Diamond axis joining adversary and victim?",
+   "options": [
+    "Socio-political",
+    "Technology",
+    "Capability",
+    "Resource"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dm3",
+   "skill": "frameworks",
+   "q": "Diamond axis joining capability and infrastructure?",
+   "options": [
+    "Technology",
+    "Socio-political",
+    "Direction",
+    "Methodology"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dm4",
+   "skill": "frameworks",
+   "q": "An activity group is...",
+   "options": [
+    "A cluster of events and threads with shared features",
+    "A named state sponsor",
+    "One intrusion against one victim",
+    "A list of indicators",
+    "Naming a state is a separate, higher-bar judgment."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "co1",
+   "skill": "tradecraft",
+   "q": "CoA matrix: \"search the last 90 days for this hash\" is...",
+   "options": [
+    "Discover",
+    "Detect",
+    "Deny",
+    "Disrupt",
+    "Discover is the only backward-looking action."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "co2",
+   "skill": "tradecraft",
+   "q": "CoA matrix: throttling a suspected exfil channel is...",
+   "options": [
+    "Degrade",
+    "Deny",
+    "Deceive",
+    "Destroy"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "co3",
+   "skill": "tradecraft",
+   "q": "CoA matrix: a honeytoken in a file share is...",
+   "options": [
+    "Deceive",
+    "Detect",
+    "Disrupt",
+    "Degrade"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "co4",
+   "skill": "tradecraft",
+   "q": "Why might you watch rather than block?",
+   "options": [
+    "Intelligence gain/loss: blocking ends your visibility",
+    "Blocking is illegal",
+    "Detection is always cheaper",
+    "Blocks cannot be reversed"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "pp1",
+   "skill": "tradecraft",
+   "q": "Top of the Pyramid of Pain?",
+   "options": [
+    "TTPs",
+    "Tools",
+    "Domain names",
+    "Host artifacts"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "pp2",
+   "skill": "tradecraft",
+   "q": "Which costs an adversary least to change?",
+   "options": [
+    "File hash",
+    "Domain name",
+    "Tool",
+    "Behaviour"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ic1",
+   "skill": "tradecraft",
+   "q": "ICD 203: \"roughly even chance\"?",
+   "options": [
+    "45 to 55%",
+    "40 to 60%",
+    "50 to 65%",
+    "20 to 45%"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ic2",
+   "skill": "tradecraft",
+   "q": "ICD 203: \"very likely\"?",
+   "options": [
+    "80 to 95%",
+    "95 to 99%",
+    "70 to 90%",
+    "55 to 80%"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ic3",
+   "skill": "tradecraft",
+   "q": "ICD 203: \"unlikely\"?",
+   "options": [
+    "20 to 45%",
+    "5 to 20%",
+    "1 to 5%",
+    "10 to 30%"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ad1",
+   "skill": "tradecraft",
+   "q": "Admiralty: a source graded F means...",
+   "options": [
+    "Reliability cannot be judged",
+    "The source is a proven liar",
+    "The information is false",
+    "The source is usually reliable",
+    "F is unknown, not bad."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ad2",
+   "skill": "tradecraft",
+   "q": "Admiralty: information confirmed by other independent sources?",
+   "options": [
+    "1",
+    "A",
+    "6",
+    "2"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "tl1",
+   "skill": "tradecraft",
+   "q": "TLP:AMBER+STRICT limits sharing to...",
+   "options": [
+    "The recipient organization only",
+    "The organization and its clients",
+    "The community",
+    "Named individuals only"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "tl2",
+   "skill": "tradecraft",
+   "q": "TLP:GREEN allows sharing...",
+   "options": [
+    "Within the community, not publicly",
+    "With anyone",
+    "Only inside your organization",
+    "Only with named individuals"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ac1",
+   "skill": "tradecraft",
+   "q": "In ACH, evidence consistent with every hypothesis is...",
+   "options": [
+    "Not diagnostic",
+    "The strongest evidence",
+    "Proof of deception",
+    "A reason to add hypotheses"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "pi1",
+   "skill": "tradecraft",
+   "q": "A PIR should be...",
+   "options": [
+    "One question tied to a decision",
+    "A list of indicators",
+    "A vendor feed subscription",
+    "A summary of last month"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "st1",
+   "skill": "tradecraft",
+   "q": "STIX relationship objects are called...",
+   "options": [
+    "SROs",
+    "SDOs",
+    "SCOs",
+    "TLOs"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "st2",
+   "skill": "tradecraft",
+   "q": "TAXII is...",
+   "options": [
+    "The transport for sharing STIX",
+    "A malware taxonomy",
+    "A scoring system",
+    "A replacement for STIX"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ya1",
+   "skill": "hunt",
+   "q": "YARA check for a Windows PE header?",
+   "options": [
+    "uint16(0) == 0x5A4D",
+    "uint16(0) == 0x4D5A",
+    "uint32(0) == 0x464C457F",
+    "uint16(0) == 0x4B50",
+    "YARA reads little-endian, so MZ becomes 0x5A4D."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ya2",
+   "skill": "hunt",
+   "q": "To match both ASCII and UTF-16 text in YARA?",
+   "options": [
+    "ascii wide",
+    "wide",
+    "nocase",
+    "fullword"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ya3",
+   "skill": "hunt",
+   "q": "YARA {6A 40 [4] FF} means...",
+   "options": [
+    "Exactly four bytes between 40 and FF",
+    "Up to four bytes",
+    "The byte 04",
+    "Four repeats of 40"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ne1",
+   "skill": "hunt",
+   "q": "JA4 fingerprints...",
+   "options": [
+    "Client software TLS behaviour",
+    "A specific person",
+    "A server certificate",
+    "An IP owner"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ne2",
+   "skill": "hunt",
+   "q": "Best first test for a suspected beacon?",
+   "options": [
+    "How many other hosts contact the same destination",
+    "Whether the port is 443",
+    "Whether the domain is long",
+    "Whether it happens at night"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ne3",
+   "skill": "hunt",
+   "q": "Long random subdomains with many TXT queries suggest...",
+   "options": [
+    "DNS tunnelling",
+    "DNSSEC",
+    "Fast flux",
+    "A typo"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "mb1",
+   "skill": "hunt",
+   "q": "Modbus function code 5 does what?",
+   "options": [
+    "Writes a single coil",
+    "Reads coils",
+    "Reads holding registers",
+    "Resets the device"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "mb2",
+   "skill": "hunt",
+   "q": "Does classic Modbus/TCP authenticate the sender?",
+   "options": [
+    "No",
+    "Yes, by certificate",
+    "Yes, by password",
+    "Only for writes"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ir1",
+   "skill": "hunt",
+   "q": "Payload keeps returning after you delete it. First move?",
+   "options": [
+    "Find what redeploys it before deleting again",
+    "Delete it faster",
+    "Reboot the host",
+    "Block all SSH"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ir2",
+   "skill": "hunt",
+   "q": "systemctl stop vs disable?",
+   "options": [
+    "Stop ends it now; disable prevents start at boot",
+    "They are the same",
+    "Disable ends it now",
+    "Stop removes the unit file"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ir3",
+   "skill": "hunt",
+   "q": "What do you check about an unfamiliar systemd unit?",
+   "options": [
+    "ExecStart, User, and file times",
+    "Only its name",
+    "Its memory use",
+    "Its description field"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "sq1",
+   "skill": "sql",
+   "q": "Which function reads the previous row in a window?",
+   "options": [
+    "LAG",
+    "LEAD",
+    "RANK",
+    "PRIOR"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "sq2",
+   "skill": "sql",
+   "q": "Filter on COUNT(*) after grouping with...",
+   "options": [
+    "HAVING",
+    "WHERE",
+    "ORDER BY",
+    "PARTITION"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "sq3",
+   "skill": "sql",
+   "q": "Rows in A with no match in B?",
+   "options": [
+    "LEFT JOIN ... WHERE b.id IS NULL",
+    "INNER JOIN",
+    "CROSS JOIN",
+    "UNION ALL"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "sq4",
+   "skill": "sql",
+   "q": "NOT IN (subquery) returns nothing when the subquery contains...",
+   "options": [
+    "A NULL",
+    "A duplicate",
+    "An empty string",
+    "A zero",
+    "Use NOT EXISTS, or filter NULLs out."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "sq5",
+   "skill": "sql",
+   "q": "A new session starts after 30 idle minutes. Common method?",
+   "options": [
+    "LAG the gap, flag gaps over 30 min, running SUM of flags",
+    "GROUP BY day",
+    "COUNT(DISTINCT user)",
+    "A self cross join",
+    "This is sessionization."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "py1",
+   "skill": "python",
+   "q": "Precision answers which question?",
+   "options": [
+    "Of what I flagged, how much was bad?",
+    "Of all bad, how much did I flag?",
+    "How fast is the detector?",
+    "How many rows were scanned?"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "py2",
+   "skill": "python",
+   "q": "1 in 10,000 accounts is bad. Your detector is 99% accurate on both classes. Most alerts are...",
+   "options": [
+    "False positives",
+    "True positives",
+    "Evenly split",
+    "Duplicates",
+    "About 1 true hit for every 100 false ones."
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "py3",
+   "skill": "python",
+   "q": "Regular beacons have a low...",
+   "options": [
+    "Coefficient of variation of gaps",
+    "Mean gap",
+    "Packet count",
+    "Median bytes"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "py4",
+   "skill": "python",
+   "q": "Linking accounts by shared attributes, then grouping them, is which graph task?",
+   "options": [
+    "Connected components",
+    "Shortest path",
+    "Topological sort",
+    "Minimum spanning tree"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ab1",
+   "skill": "abuse",
+   "q": "Best evidence that one key serves many end users?",
+   "options": [
+    "Many client fingerprints active at once",
+    "High token count",
+    "A weekend spike",
+    "A free email domain"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ab2",
+   "skill": "abuse",
+   "q": "Traffic moves to fresh accounts hours after a ban. This suggests...",
+   "options": [
+    "A reserve pool prepared in advance",
+    "A classifier outage",
+    "Normal churn",
+    "A new customer"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ab3",
+   "skill": "abuse",
+   "q": "Why do residential proxies complicate detection?",
+   "options": [
+    "Traffic exits from ordinary home addresses",
+    "They encrypt prompts",
+    "They change model output",
+    "They block logging"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "ab4",
+   "skill": "abuse",
+   "q": "Prompt injection hidden in a retrieved document is called...",
+   "options": [
+    "Indirect",
+    "Direct",
+    "Blind",
+    "Stored XSS"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "io1",
+   "skill": "io",
+   "q": "The Breakout Scale measures...",
+   "options": [
+    "How far an operation spreads beyond its own network",
+    "How many accounts it has",
+    "How false the content is",
+    "How much it cost"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "io2",
+   "skill": "io",
+   "q": "Strongest coordination signal?",
+   "options": [
+    "Near-identical posts seconds apart from accounts made the same day",
+    "A shared hashtag",
+    "A shared political view",
+    "Similar profile photos of pets"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "io3",
+   "skill": "io",
+   "q": "DISARM is a framework for...",
+   "options": [
+    "Describing influence-operation behaviours",
+    "Malware families",
+    "Network segmentation",
+    "Cryptocurrency tracing"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dw1",
+   "skill": "darkweb",
+   "q": "Strongest link between two forum handles?",
+   "options": [
+    "Same PGP key",
+    "Same nickname",
+    "Same product",
+    "Same time zone"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dw2",
+   "skill": "darkweb",
+   "q": "Before collecting on a criminal forum, first settle...",
+   "options": [
+    "Authority, legal limits and OPSEC",
+    "Which currency to use",
+    "Your reputation score",
+    "The translation tool"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "dw3",
+   "skill": "darkweb",
+   "q": "Two sellers pay the same exchange deposit address type. This is weak because...",
+   "options": [
+    "Exchanges and services are shared by many users",
+    "Wallets cannot be reused",
+    "Blockchains are private",
+    "Prices differ"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "wr1",
+   "skill": "writing",
+   "q": "BLUF stands for...",
+   "options": [
+    "Bottom line up front",
+    "Brief, logical, unified, factual",
+    "Baseline, link, update, finding",
+    "Bottom line, uncertainty first"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "wr2",
+   "skill": "writing",
+   "q": "\"High confidence\" describes...",
+   "options": [
+    "The quality of your evidence and reasoning",
+    "The probability of the event",
+    "The seniority of the author",
+    "The severity of impact"
+   ],
+   "answer": 0,
+   "why": ""
+  },
+  {
+   "id": "wr3",
+   "skill": "writing",
+   "q": "Reader has 20 seconds. They should learn...",
+   "options": [
+    "What happened, why it matters, what to do",
+    "Your method",
+    "The full timeline",
+    "Every indicator"
+   ],
+   "answer": 0,
+   "why": ""
+  }
+ ]
+}

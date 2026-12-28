@@ -1,0 +1,134 @@
+{
+ "id": "map-1",
+ "title": "Map Room",
+ "track": "Map Room",
+ "level": 2,
+ "skills": [
+  "frameworks"
+ ],
+ "brief": "Frameworks change. ATT&CK v20 split Defense Evasion into Stealth and Defense Impairment, and ATLAS now ships monthly. This room checks your answers against the real, current tables. Type 'find <words>' to search them.",
+ "gap": "ATLAS and ATT&CK v20",
+ "challenges": [
+  {
+   "type": "map",
+   "q": "An implant is installed as a systemd service so it survives reboot.",
+   "accept": [
+    "T1543.002"
+   ],
+   "why": "",
+   "xp": 20,
+   "hints": [
+    "find systemd"
+   ],
+   "id": "1"
+  },
+  {
+   "type": "map",
+   "q": "That service is named 'netcheckd' so it blends in.",
+   "accept": [
+    "T1036.004"
+   ],
+   "why": "",
+   "xp": 20,
+   "hints": [
+    "find masquerade"
+   ],
+   "id": "2"
+  },
+  {
+   "type": "map",
+   "q": "The operator adds their own public key to authorized_keys.",
+   "accept": [
+    "T1098.004"
+   ],
+   "why": "",
+   "xp": 20,
+   "hints": [
+    "find authorized"
+   ],
+   "id": "3"
+  },
+  {
+   "type": "map",
+   "q": "Malware asks a public LLM to write its commands at run time. Map the adversary obtaining that AI capability (ATT&CK).",
+   "accept": [
+    "T1588.007"
+   ],
+   "why": "Obtain Capabilities: Artificial Intelligence. MITRE's tables still have limited coverage of autonomous orchestration, so say so when you map it.",
+   "xp": 20,
+   "hints": [
+    "find artificial intelligence"
+   ],
+   "id": "4"
+  },
+  {
+   "type": "map",
+   "q": "A web page hides text that tells a browsing assistant to leak the user's mail. Give the ATLAS sub-technique.",
+   "accept": [
+    "AML.T0051.001"
+   ],
+   "why": "",
+   "xp": 20,
+   "hints": [
+    "Prompt injection, but the user did not type it. find indirect"
+   ],
+   "id": "5"
+  },
+  {
+   "type": "map",
+   "q": "An intruder disables the EDR agent. Give the CURRENT ID, not the one in your old notes.",
+   "accept": [
+    "T1685"
+   ],
+   "why": "T1562.001 was revoked in favour of T1685, under the new Defense Impairment tactic.",
+   "xp": 20,
+   "hints": [
+    "find disable or modify tools"
+   ],
+   "id": "6"
+  },
+  {
+   "type": "map",
+   "q": "Hundreds of fake accounts are registered to reach a model from an unsupported region. Give the ATLAS ID.",
+   "accept": [
+    "AML.T0021"
+   ],
+   "why": "",
+   "xp": 20,
+   "hints": [
+    "find establish accounts"
+   ],
+   "id": "7"
+  },
+  {
+   "type": "choice",
+   "q": "In the Diamond Model, a leased VPS used as a relay belongs to which vertex?",
+   "options": [
+    "Infrastructure",
+    "Capability",
+    "Adversary",
+    "Victim"
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "8"
+  },
+  {
+   "type": "choice",
+   "q": "Which question does the Diamond answer better than the Kill Chain?",
+   "options": [
+    "What is this connected to?",
+    "How far did they get?",
+    "Which phase comes next?",
+    "How long did it take?"
+   ],
+   "answer": 0,
+   "why": "Kill Chain gives order. Diamond gives relationships, which is what you pivot on.",
+   "xp": 15,
+   "hints": [],
+   "id": "9"
+  }
+ ]
+}

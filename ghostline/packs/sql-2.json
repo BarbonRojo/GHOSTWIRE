@@ -1,0 +1,77 @@
+{
+ "id": "sql-2",
+ "title": "One Key, Many Hands",
+ "track": "Signal Room",
+ "level": 2,
+ "skills": [
+  "sql",
+  "abuse"
+ ],
+ "brief": "Two different problems look alike in a dashboard: an account that sells access to a crowd, and a good customer whose key was stolen. The first needs a ban. The second needs a phone call.",
+ "gap": "Stolen and resold AI access",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the RESELLER: one account whose key serves a crowd of unrelated end users at once. Return account_id.",
+   "truth": [
+    "reseller"
+   ],
+   "solution": "SELECT account_id FROM requests GROUP BY account_id HAVING COUNT(DISTINCT ja4) > 10 AND COUNT(DISTINCT country) > 5",
+   "why": "Dozens of TLS client fingerprints on one key means dozens of different client programs. A traveller changes countries but keeps one fingerprint.",
+   "xp": 60,
+   "hints": [
+    "Countries alone also flags the traveller. What does a crowd have that one traveller does not?",
+    "COUNT(DISTINCT ja4) per account."
+   ],
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the STOLEN KEY: a normal account that suddenly gains a second, very different client. Return account_id.",
+   "truth": [
+    "stolen"
+   ],
+   "solution": "WITH c AS (SELECT account_id, ja4, isp, MIN(ts_ms) f, COUNT(*) n FROM requests GROUP BY 1,2,3)\nSELECT account_id FROM c GROUP BY account_id HAVING COUNT(*) = 2 AND COUNT(DISTINCT ja4) = 2",
+   "why": "The victim keeps working normally while the thief works in parallel. The account is a victim, so the action is revoke the key and notify, not ban.",
+   "xp": 60,
+   "hints": [
+    "Group by account and fingerprint. Who has exactly two?",
+    "Then look at the topics each fingerprint asks about."
+   ],
+   "id": "2"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "What IP address is the thief using? Return ip.",
+   "truth": [
+    "thief_ip"
+   ],
+   "solution": "WITH c AS (SELECT account_id FROM requests GROUP BY 1 HAVING COUNT(DISTINCT ja4)=2)\nSELECT ip FROM requests JOIN c USING(account_id) WHERE topic IN ('exploit_dev','recon') GROUP BY ip",
+   "why": "",
+   "xp": 60,
+   "hints": [
+    "Filter to the victim account, group by ip and topic."
+   ],
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "The stolen-key victim is a paying customer. What do you do first?",
+   "options": [
+    "Revoke the key, preserve the logs, and notify the customer",
+    "Ban the account and every IP that ever used it",
+    "Do nothing until the thief exceeds a spend limit",
+    "Email the thief's hosting provider before touching the key"
+   ],
+   "answer": 0,
+   "why": "Contain the access, keep the evidence, treat the customer as a victim.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  }
+ ],
+ "world": "llmapi"
+}
