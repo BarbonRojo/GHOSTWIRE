@@ -112,3 +112,7 @@ Lessons live in `mobile/js/lessons.js`, shared with the app. After a change, run
     cd tests && python -m unittest
 
 All people, companies, addresses and actors in the data are fictional.
+
+## License
+
+GHOSTLINE is released under the MIT License; see `LICENSE`. Bundled third-party parts keep their own terms: sql.js (`mobile/js/sql-asm.LICENSE.txt`), Pyodide and the Python standard library (`mobile/py/LICENSE.txt`), and the ATT&CK and ATLAS data described above.
