@@ -1,0 +1,80 @@
+{
+ "id": "sql-1",
+ "title": "Warm Boot",
+ "track": "Signal Room",
+ "level": 1,
+ "skills": [
+  "sql"
+ ],
+ "brief": "You are on the abuse desk at a fictional model provider. Before you hunt, learn the shape of the data. Two traps live here: requests.ts_ms is in milliseconds, accounts.created_at is in seconds.",
+ "gap": "SQL proof gap",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "How many requests are in the dataset? Return one number.",
+   "solution": "SELECT COUNT(*) FROM requests",
+   "why": "",
+   "xp": 10,
+   "hints": [
+    "SELECT COUNT(*) FROM requests;"
+   ],
+   "tol": 0,
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "Return the 5 accounts with the most requests: account_id, count. Busiest first.",
+   "solution": "SELECT account_id, COUNT(*) n FROM requests GROUP BY account_id ORDER BY n DESC, account_id LIMIT 5",
+   "why": "Volume alone puts an honest evaluator at the top. Remember that before you ban the biggest number on the page.",
+   "xp": 30,
+   "hints": [
+    "GROUP BY account_id, then ORDER BY the count descending.",
+    "Finish with LIMIT 5."
+   ],
+   "tol": 0,
+   "id": "2"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "What share of requests was refused, by topic? Return topic and the refusal rate as a fraction (0 to 1).",
+   "solution": "SELECT topic, AVG(refused) FROM requests GROUP BY topic",
+   "why": "AVG over a 0/1 column is a rate. This is the fastest way to find topics where safeguards are already pushing back.",
+   "xp": 30,
+   "hints": [
+    "AVG(refused) works because refused is 0 or 1."
+   ],
+   "tol": 0.002,
+   "id": "3"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "How many requests happened on each UTC day? Return day (YYYY-MM-DD) and count.",
+   "solution": "SELECT date(ts_ms/1000,'unixepoch') d, COUNT(*) FROM requests GROUP BY d",
+   "why": "",
+   "xp": 30,
+   "hints": [
+    "SQLite: date(seconds, 'unixepoch'). Divide ts_ms by 1000 first."
+   ],
+   "tol": 0,
+   "id": "4"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "How many accounts have made zero requests? Return one number.",
+   "solution": "SELECT COUNT(*) FROM accounts a LEFT JOIN requests r USING(account_id) WHERE r.req_id IS NULL",
+   "why": "An anti-join: LEFT JOIN, then keep the rows that found no partner. The answer can be 0, and that is still an answer.",
+   "xp": 30,
+   "hints": [
+    "LEFT JOIN requests, then WHERE the right side IS NULL."
+   ],
+   "tol": 0,
+   "id": "5"
+  }
+ ],
+ "world": "llmapi"
+}

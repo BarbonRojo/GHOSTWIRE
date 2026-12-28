@@ -1,0 +1,108 @@
+{
+ "id": "hunt-1",
+ "title": "Night Pass",
+ "track": "Watchfloor",
+ "level": 3,
+ "skills": [
+  "hunt",
+  "sql"
+ ],
+ "brief": "Overnight, the antenna at a fictional ground station drifted off its pass. Operations says 'mechanical'. You have five days of flows, DNS, Modbus and logons. The evidence tells you the story in reverse.",
+ "gap": "Current role: hunt operations",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Which internal host sent the ROGUE Modbus writes? The HMI and one maintenance window are legitimate. Return the src IP.",
+   "truth": [
+    "rogue_writer"
+   ],
+   "solution": "SELECT src FROM modbus WHERE func IN (5,6) AND src NOT IN (SELECT ip FROM hosts WHERE name LIKE 'hmi%') GROUP BY src HAVING COUNT(*) > 50",
+   "why": "It is the incident-response workstation. The defender's own systems are always in scope.",
+   "xp": 50,
+   "hints": [
+    "Functions 5 and 6 are writes. Who writes besides the HMI?",
+    "Two hosts do. One wrote a handful of times in one hour; the other did not."
+   ],
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Which account did the intruder use to move between hosts? Return user.",
+   "truth": [
+    "account"
+   ],
+   "solution": "SELECT user FROM auth WHERE dst IN (SELECT ip FROM hosts WHERE name LIKE 'acu%') GROUP BY user",
+   "why": "A service account with an SSH key, used from hosts it never normally logs on from.",
+   "xp": 40,
+   "hints": [
+    "Who logged on to an antenna controller?"
+   ],
+   "id": "2"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the command-and-control DOMAIN. It beacons with jitter, and only one host talks to it. Return query.",
+   "truth": [
+    "c2_domain"
+   ],
+   "solution": "WITH rare AS (SELECT dst FROM conn GROUP BY dst HAVING COUNT(DISTINCT src)=1 AND COUNT(*) > 100)\nSELECT DISTINCT query FROM dns WHERE answer IN (SELECT dst FROM rare)",
+   "why": "The most regular traffic was the EDR agent and NTP. Rarity across hosts, not regularity, was the better question.",
+   "xp": 80,
+   "hints": [
+    "The EDR check-in is more regular than the implant. How many hosts talk to each destination?",
+    "HAVING COUNT(DISTINCT src) = 1, then join the answer to dns."
+   ],
+   "id": "3"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Data left through DNS. Which host did it come from? Return the src IP.",
+   "truth": [
+    "tunnel_src"
+   ],
+   "solution": "SELECT src FROM dns WHERE qtype='TXT' AND LENGTH(query) > 50 GROUP BY src HAVING COUNT(*) > 50",
+   "why": "Long, random first labels in volume, one parent domain, TXT records.",
+   "xp": 50,
+   "hints": [
+    "LENGTH(query) and qtype."
+   ],
+   "id": "4"
+  },
+  {
+   "type": "order",
+   "q": "Put the intrusion in the order it happened.",
+   "items": [
+    "Workstation begins beaconing",
+    "Failed then successful logon to the historian",
+    "DNS tunnel starts from the historian",
+    "Logon to the antenna controller",
+    "Rogue Modbus writes begin"
+   ],
+   "why": "Verify with MIN(ts) per event. A timeline you can prove beats a story you can tell.",
+   "xp": 40,
+   "hints": [
+    "Query MIN(ts) for each event with datetime(ts,'unixepoch')."
+   ],
+   "id": "5"
+  },
+  {
+   "type": "map",
+   "q": "Map the rogue Modbus writes: unauthorized command messages to a controller. Give the current ATT&CK ID.",
+   "accept": [
+    "T1692.001",
+    "T1692"
+   ],
+   "why": "ATT&CK v20 replaced T0855 with T1692.001. If your older reports cite T0855, update them.",
+   "xp": 20,
+   "hints": [
+    "T0855 was revoked. Type 'find command message'."
+   ],
+   "id": "6"
+  }
+ ],
+ "world": "enclave"
+}

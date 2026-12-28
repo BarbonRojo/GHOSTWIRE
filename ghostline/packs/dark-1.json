@@ -1,0 +1,112 @@
+{
+ "id": "dark-1",
+ "title": "Three Names",
+ "track": "Undercroft",
+ "level": 3,
+ "skills": [
+  "darkweb",
+  "sql"
+ ],
+ "brief": "Stolen LLM keys are for sale on three fictional forums. The sellers look like different people. Some of them are. All data here is synthetic; the habits are what transfer.",
+ "gap": "Critical gap: deep and dark web",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find every handle run by the SAME operator. Return handle.",
+   "truth": [
+    "personas"
+   ],
+   "solution": "WITH pg AS (SELECT handle FROM users WHERE pgp_fp<>'' AND pgp_fp IN (SELECT pgp_fp FROM users WHERE pgp_fp<>'' GROUP BY pgp_fp HAVING COUNT(*)>1)),\nwl AS (SELECT DISTINCT handle FROM listings WHERE wallet IN (SELECT wallet FROM listings GROUP BY wallet HAVING COUNT(DISTINCT handle)>1))\nSELECT handle FROM pg UNION SELECT handle FROM wl",
+   "why": "PGP links the first pair, a reused wallet links the second. Transitive linking builds the cluster, and each link needs its own confidence.",
+   "xp": 90,
+   "hints": [
+    "Look for values shared by two handles: pgp_fp first, then wallet.",
+    "UNION the two results. Ignore escrow_wallet: that belongs to the forum."
+   ],
+   "id": "1"
+  },
+  {
+   "type": "choice",
+   "q": "One new handle nearly copies the best-known seller's name, with a new key, new wallet and low price. Most likely?",
+   "options": [
+    "An impostor trading on the seller's reputation",
+    "The same seller, rotating identity for safety",
+    "A forum administrator testing the rules",
+    "A law-enforcement account"
+   ],
+   "answer": 0,
+   "why": "Names are free to copy. Keys and wallets are not. A matching name with nothing else matching is weak evidence, and here the seller denies it.",
+   "xp": 15,
+   "hints": [],
+   "id": "2"
+  },
+  {
+   "type": "choice",
+   "q": "Every listing on a forum shares one escrow wallet. What does that link?",
+   "options": [
+    "Nothing about sellers: it is forum infrastructure",
+    "All sellers to one operator",
+    "All buyers to one operator",
+    "The forum to a specific country"
+   ],
+   "answer": 0,
+   "why": "Shared services create false clusters. CDNs, escrow, NAT and public resolvers are the same trap.",
+   "xp": 15,
+   "hints": [],
+   "id": "3"
+  },
+  {
+   "type": "multi",
+   "q": "You are standing up a collection environment. Which are sound practice?",
+   "options": [
+    "Isolated VM on a separate network, reverted after use",
+    "Written approval and legal limits agreed before the first visit",
+    "A collection log: when, where, what, why",
+    "No reuse of personal handles, mail or writing habits",
+    "Buying one sample key to confirm it works",
+    "Posting vouches to build reputation faster"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "why": "Buying stolen access can be a crime and funds the seller. Get authorities and OPSEC settled first.",
+   "xp": 25,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "choice",
+   "q": "A seller claims 'high tier keys, tested daily'. Grade it with the Admiralty system: seller with some history, claim uncorroborated and plausible.",
+   "options": [
+    "C3",
+    "A1",
+    "E5",
+    "B1"
+   ],
+   "answer": 0,
+   "why": "C is fairly reliable, 3 is possibly true. Source and information are graded separately.",
+   "xp": 15,
+   "hints": [],
+   "id": "5"
+  },
+  {
+   "type": "map",
+   "q": "Map the use of stolen customer API keys to log in to an AI service, using ATLAS.",
+   "accept": [
+    "AML.T0012",
+    "AML.T0091"
+   ],
+   "why": "AML.T0012 is Valid Accounts. T1078 is its ATT&CK sibling.",
+   "xp": 20,
+   "hints": [
+    "Type 'find valid accounts'."
+   ],
+   "id": "6"
+  }
+ ],
+ "world": "market"
+}

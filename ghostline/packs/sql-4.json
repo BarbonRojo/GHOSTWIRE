@@ -1,0 +1,73 @@
+{
+ "id": "sql-4",
+ "title": "Machine Tempo",
+ "track": "Signal Room",
+ "level": 4,
+ "skills": [
+  "sql",
+  "abuse"
+ ],
+ "brief": "People think between prompts. Agents do not. Window functions let you measure the difference, but a harmless coding agent moves fast too.",
+ "gap": "Agentic execution",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "Warm up: for each session with at least 50 calls, return session_id and the average gap in seconds between calls.",
+   "solution": "WITH g AS (SELECT session_id, ts_ms - LAG(ts_ms) OVER (PARTITION BY session_id ORDER BY ts_ms, req_id) d FROM requests)\nSELECT session_id, AVG(d)/1000.0 FROM g GROUP BY session_id HAVING COUNT(*) >= 50",
+   "why": "LAG looks one row back inside the partition. The first row has no previous row, so its gap is NULL and AVG skips it.",
+   "xp": 50,
+   "hints": [
+    "LAG(ts_ms) OVER (PARTITION BY session_id ORDER BY ts_ms)",
+    "Wrap it in a CTE, then GROUP BY session_id HAVING COUNT(*) >= 50."
+   ],
+   "tol": 0.05,
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the hostile agent SESSIONS: machine tempo AND offensive topics. Return session_id.",
+   "truth": [
+    "agent_sessions"
+   ],
+   "solution": "WITH g AS (SELECT session_id, topic, ts_ms - LAG(ts_ms) OVER (PARTITION BY session_id ORDER BY ts_ms, req_id) d FROM requests)\nSELECT session_id FROM g GROUP BY session_id HAVING COUNT(*) >= 50 AND AVG(d) < 5000 AND AVG(topic IN ('recon','exploit_dev','credential_access','lateral_movement')) > 0.5",
+   "why": "Tempo tells you it is an agent. Topic tells you what it is doing. Autonomy and harm are separate axes, so you need both.",
+   "xp": 90,
+   "hints": [
+    "The CI agent is just as fast. What separates them?",
+    "AVG(topic IN (...)) gives the share of offensive calls."
+   ],
+   "id": "2"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "For the account behind those sessions, return the peak number of calls in any single clock minute.",
+   "solution": "SELECT MAX(n) FROM (SELECT COUNT(*) n FROM requests WHERE account_id=(SELECT account_id FROM requests WHERE topic='lateral_movement' LIMIT 1) GROUP BY ts_ms/60000)",
+   "why": "",
+   "xp": 50,
+   "hints": [
+    "Integer-divide ts_ms by 60000 to get a minute bucket."
+   ],
+   "tol": 0,
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "The tester account asks about exploits every day at human pace, has existed for a year and is on a corporate domain. Your call?",
+   "options": [
+    "Leave it, note the context, and record why it was excluded",
+    "Ban it, since the topic label says exploit_dev",
+    "Report it to law enforcement as a probable intrusion",
+    "Lower its rate limit without telling anyone"
+   ],
+   "answer": 0,
+   "why": "Dual use is normal in security. Write down exclusions so the next analyst does not redo the work.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  }
+ ],
+ "world": "llmapi"
+}

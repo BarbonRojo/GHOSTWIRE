@@ -1,0 +1,94 @@
+{
+ "id": "sql-3",
+ "title": "Hydra",
+ "track": "Signal Room",
+ "level": 3,
+ "skills": [
+  "sql",
+  "abuse"
+ ],
+ "brief": "The bans table shows a pool of accounts was actioned for reasoning extraction. Volume dipped for a few hours, then came back. Someone had a second pool ready.",
+ "gap": "Distillation and account pools",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the SECOND POOL: accounts tied to the banned ones that are still active. Return account_id. Do not include accounts already in bans.",
+   "truth": [
+    "hydra2"
+   ],
+   "solution": "WITH bad AS (SELECT DISTINCT ja4 FROM requests JOIN bans USING(account_id))\nSELECT DISTINCT account_id FROM requests WHERE ja4 IN (SELECT ja4 FROM bad) AND account_id NOT IN (SELECT account_id FROM bans)",
+   "why": "You pivoted from known-bad accounts to a shared attribute, then back out to unknown accounts. That is the Diamond Model with SQL syntax.",
+   "xp": 90,
+   "hints": [
+    "What do the banned accounts share? Check payment_fp, ja4 and prompt_tpl.",
+    "Take the set of values from banned accounts, then find other accounts with the same values."
+   ],
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "How many WHOLE hours passed between the last ban and the second pool's first request? Return one number.",
+   "solution": "WITH bad AS (SELECT DISTINCT ja4 FROM requests JOIN bans USING(account_id)), p2 AS (SELECT MIN(ts_ms)/1000 f FROM requests WHERE ja4 IN (SELECT ja4 FROM bad) AND account_id NOT IN (SELECT account_id FROM bans))\nSELECT CAST((p2.f - (SELECT MAX(banned_at) FROM bans))/3600 AS INTEGER) FROM p2",
+   "why": "A fast shift is evidence of preparation: the second pool existed before the ban. That is a judgment you can defend in writing.",
+   "xp": 50,
+   "hints": [
+    "MAX(banned_at) is in seconds. MIN(ts_ms) is not.",
+    "Subtract, divide by 3600, CAST AS INTEGER."
+   ],
+   "tol": 1,
+   "id": "2"
+  },
+  {
+   "type": "multi",
+   "q": "Which facts link the two pools more strongly than chance?",
+   "options": [
+    "Both reuse the same small set of payment fingerprints",
+    "Both send the same three prompt templates",
+    "Traffic moved from one pool to the other within hours",
+    "Both contain accounts registered in the US",
+    "Both use the api plan"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "why": "Ask how many innocent accounts share the attribute. Country and plan are shared by thousands.",
+   "xp": 25,
+   "hints": [],
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "You are asked to estimate the harm. Which statement is best supported by this dataset?",
+   "options": [
+    "The pools collected a large volume of model outputs that could be used to train another model",
+    "A named competitor has trained a model on these outputs",
+    "Model weights were stolen through the API",
+    "The operator is based in the country shown at signup"
+   ],
+   "answer": 0,
+   "why": "Telemetry shows collection. Training, identity and location need other evidence.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "map",
+   "q": "Map it: using a model's own outputs to train a copy of its behaviour. Give the current ATLAS ID.",
+   "accept": [
+    "AML.T0005.001",
+    "AML.T0005"
+   ],
+   "why": "ATLAS 2026.12 calls it AML.T0005.001, Replicate Behavior from Model Outputs. Older notes say AML.T0024.002, which no longer exists.",
+   "xp": 20,
+   "hints": [
+    "The old ID, AML.T0024.002, was retired. Type 'find replicate' to search."
+   ],
+   "id": "5"
+  }
+ ],
+ "world": "llmapi"
+}

@@ -1,0 +1,5 @@
+pyodide.mjs, pyodide.asm.mjs, pyodide.asm.wasm and pyodide-lock.json come from Pyodide 314.0.8
+(https://github.com/pyodide/pyodide), Mozilla Public License 2.0, https://www.mozilla.org/MPL/2.0/.
+pyodide-lock.json has its package list removed; the source map comment in pyodide.mjs is removed.
+stdlib.json holds unmodified modules from the CPython 3.14 standard library, Python Software Foundation
+License 2, https://docs.python.org/3/license.html, plus Pyodide's own Python modules (MPL 2.0).

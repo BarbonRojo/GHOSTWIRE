@@ -1,0 +1,91 @@
+{
+ "id": "io-1",
+ "title": "Astroturf",
+ "track": "Crowd Room",
+ "level": 3,
+ "skills": [
+  "io",
+  "sql"
+ ],
+ "brief": "A small city votes on a tunnel next week. A lot of accounts suddenly have the same opinion at the same second. Some crowds are real. Find the one that is not.",
+ "gap": "Influence operations gap",
+ "challenges": [
+  {
+   "type": "sql",
+   "mode": "entities",
+   "q": "Find the COORDINATED accounts. Return handle. Sports fans who chant together are not your target.",
+   "truth": [
+    "network"
+   ],
+   "solution": "SELECT handle FROM posts WHERE url LIKE '%mirel-truth.example%' OR url LIKE '%harbor-herald.example%' GROUP BY handle HAVING COUNT(*) >= 3",
+   "why": "Behaviour, not opinion: same creation day, same scheduler, same two sites, posts within seconds of each other. The person who shared one link and doubted it is not part of the network.",
+   "xp": 90,
+   "hints": [
+    "Start with url. Which domains are pushed by many accounts?",
+    "One real person shared a link once. Require repetition."
+   ],
+   "id": "1"
+  },
+  {
+   "type": "sql",
+   "mode": "result",
+   "q": "Across the whole platform, how many accounts were created in the single busiest UTC hour? Return one number.",
+   "solution": "SELECT MAX(n) FROM (SELECT COUNT(*) n FROM accounts GROUP BY created_at/3600)",
+   "why": "Batch registration is one of the cheapest and most durable signals of a purchased network.",
+   "xp": 40,
+   "hints": [
+    "created_at/3600 gives an hour bucket."
+   ],
+   "tol": 0,
+   "id": "2"
+  },
+  {
+   "type": "choice",
+   "q": "The posts stay on one platform and nobody outside the network engages. Breakout Scale category?",
+   "options": [
+    "Category 1",
+    "Category 2",
+    "Category 4",
+    "Category 6"
+   ],
+   "answer": 0,
+   "why": "Category 1 is one platform with no breakout. Category 2 is one platform with breakout, or several without. Category 6 means a policy response or a call to violence.",
+   "xp": 15,
+   "hints": [
+    "1 is the smallest impact, 6 the largest."
+   ],
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "Which finding best supports 'coordinated inauthentic behaviour'?",
+   "options": [
+    "Accounts hide that one operator controls them",
+    "The accounts hold an unpopular political view",
+    "The content contains factual errors",
+    "The accounts post more than once a day"
+   ],
+   "answer": 0,
+   "why": "CIB is about deceptive behaviour and concealed control. Being wrong, loud or unpopular is not enough.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "choice",
+   "q": "A news editor asks who is behind it. Your data shows only the behaviour. Best answer?",
+   "options": [
+    "We assess the accounts are centrally controlled. We have not determined who controls them.",
+    "It is probably a foreign government, given how organised it is.",
+    "The tunnel's opponents are running it.",
+    "No comment. The data is inconclusive."
+   ],
+   "answer": 0,
+   "why": "State what you know, state what you do not, and do not let organisation stand in for attribution.",
+   "xp": 15,
+   "hints": [],
+   "id": "5"
+  }
+ ],
+ "world": "social"
+}

@@ -1,0 +1,144 @@
+{
+ "id": "abuse-1",
+ "title": "Model Behaviour",
+ "track": "Signal Room",
+ "level": 1,
+ "skills": [
+  "abuse"
+ ],
+ "brief": "How AI changes an adversary's work, and how to describe that change without hype.",
+ "gap": "LLM misuse fluency",
+ "challenges": [
+  {
+   "type": "choice",
+   "q": "In misuse reporting, what does 'uplift' measure?",
+   "options": [
+    "How much more harm was possible with AI than without it",
+    "How capable the model scores on benchmarks",
+    "How many tokens the actor consumed",
+    "How skilled the actor was before the operation"
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "1"
+  },
+  {
+   "type": "multi",
+   "q": "Uplift is commonly assessed along which three dimensions?",
+   "options": [
+    "Speed",
+    "Scale",
+    "Depth",
+    "Spend",
+    "Stealth",
+    "Sentiment"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "why": "",
+   "xp": 25,
+   "hints": [],
+   "id": "2"
+  },
+  {
+   "type": "choice",
+   "q": "An actor uses AI to translate phishing mail into nine languages. Which dimension moves most?",
+   "options": [
+    "Scale",
+    "Depth",
+    "Autonomy",
+    "None of them"
+   ],
+   "answer": 0,
+   "why": "Same skill, more reach. Depth would mean doing something they could not do before.",
+   "xp": 15,
+   "hints": [],
+   "id": "3"
+  },
+  {
+   "type": "choice",
+   "q": "A lone operator with no malware skill ships working ransomware with AI help. Which dimension is the headline?",
+   "options": [
+    "Depth",
+    "Scale",
+    "Speed",
+    "Cost"
+   ],
+   "answer": 0,
+   "why": "The capability is new to them. That is the kind of uplift leadership needs to hear about.",
+   "xp": 15,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "choice",
+   "q": "Why are 'autonomy' and 'harm' treated as separate axes?",
+   "options": [
+    "A fully autonomous agent can be benign, and a simple chat can enable serious harm",
+    "Because autonomy cannot be measured from logs",
+    "Because harm only occurs without human oversight",
+    "They are the same axis with two names"
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "5"
+  },
+  {
+   "type": "multi",
+   "q": "Which prompts fit illicit distillation rather than ordinary heavy use?",
+   "options": [
+    "Asking the model to output its prior reasoning verbatim",
+    "The same few templates sent by dozens of new accounts",
+    "Volume that starts exactly when a trial or promotion opens",
+    "A company evaluating 1,500 support tickets with one template",
+    "A student asking for step-by-step algebra"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "why": "No single signal is proof. Extraction prompts, coordination and timing together make the case.",
+   "xp": 25,
+   "hints": [],
+   "id": "6"
+  },
+  {
+   "type": "choice",
+   "q": "Why might a criminal split one operation across several AI providers?",
+   "options": [
+    "So no single provider sees the whole operation",
+    "To improve the grammar of the output",
+    "Because models refuse to answer twice",
+    "To reduce network latency"
+   ],
+   "answer": 0,
+   "why": "It is the reason sharing between providers matters, and a reason to state your visibility limits in a report.",
+   "xp": 15,
+   "hints": [],
+   "id": "7"
+  },
+  {
+   "type": "choice",
+   "q": "Your data shows the actor asked for a wiper. You cannot see whether it was used. What do you write?",
+   "options": [
+    "The actor sought to develop a wiper. We have no visibility into deployment.",
+    "The actor deployed a wiper.",
+    "The actor is a destructive nation-state threat.",
+    "Nothing, because impact is unknown."
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "8"
+  }
+ ]
+}

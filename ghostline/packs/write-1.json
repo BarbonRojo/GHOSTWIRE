@@ -1,0 +1,107 @@
+{
+ "id": "write-1",
+ "title": "Say It Straight",
+ "track": "Print Shop",
+ "level": 2,
+ "skills": [
+  "writing"
+ ],
+ "brief": "Every finding dies in a bad first paragraph. Fix the words before you write a full report.",
+ "gap": "Published long-form reporting",
+ "challenges": [
+  {
+   "type": "choice",
+   "q": "Which BLUF would you send to a busy director?",
+   "options": [
+    "A reseller is running stolen AI keys through one account for about 58 users. We recommend revoking it today.",
+    "Over the past two weeks our team has conducted an extensive analysis of telemetry.",
+    "Anomalous JA4 cardinality was observed on a key.",
+    "This report is about potential reseller activity and is organised in five sections."
+   ],
+   "answer": 0,
+   "why": "What happened, so what, what now.",
+   "xp": 15,
+   "hints": [],
+   "id": "1"
+  },
+  {
+   "type": "choice",
+   "q": "Which sentence separates fact from judgment?",
+   "options": [
+    "The two pools share four payment fingerprints. We assess one operator controls both.",
+    "The pools are obviously run by the same people.",
+    "It is believed that some accounts may possibly be related.",
+    "The operator, who controls both pools, moved traffic after the ban."
+   ],
+   "answer": 0,
+   "why": "",
+   "xp": 15,
+   "hints": [],
+   "id": "2"
+  },
+  {
+   "type": "choice",
+   "q": "Fix: 'It may possibly be the case that the actor could be linked.'",
+   "options": [
+    "The actor is possibly linked; we have one shared wallet and no second source.",
+    "The actor is linked.",
+    "It is likely, possible and plausible that the actor is linked.",
+    "We cannot rule out that the actor may be linked."
+   ],
+   "answer": 0,
+   "why": "One hedge, then the reason for it.",
+   "xp": 15,
+   "hints": [],
+   "id": "3"
+  },
+  {
+   "type": "order",
+   "q": "Order a misuse case study.",
+   "items": [
+    "Bottom line and why it matters",
+    "Who, with attribution confidence",
+    "What they did, stage by stage, and how AI was used",
+    "Uplift: speed, scale, depth",
+    "What we did and what others should do",
+    "Indicators and technique mapping"
+   ],
+   "why": "",
+   "xp": 25,
+   "hints": [],
+   "id": "4"
+  },
+  {
+   "type": "multi",
+   "q": "Which belong in 'Gaps and limitations'?",
+   "options": [
+    "We could not see activity on other providers",
+    "Topic labels come from a classifier with unknown error",
+    "The reseller used 58 fingerprints",
+    "Revoke the key within 24 hours"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "why": "",
+   "xp": 25,
+   "hints": [],
+   "id": "5"
+  },
+  {
+   "type": "choice",
+   "q": "Which recommendation is actionable?",
+   "options": [
+    "Block signups that reuse the four listed payment fingerprints; owner: Payments; by Friday",
+    "Improve monitoring of suspicious accounts",
+    "Leadership should be aware of this threat",
+    "Consider enhancing the security posture"
+   ],
+   "answer": 0,
+   "why": "An action has a verb, an object, an owner and a date.",
+   "xp": 15,
+   "hints": [],
+   "id": "6"
+  }
+ ]
+}
